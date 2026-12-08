@@ -4,26 +4,44 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 
+@Entity(tableName = "Avion")
 public class Avion implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+    @ColumnInfo(name = "model")
     private String model;
+
     private boolean areMotorReactie;
+
     private String tipUtilizare;
+
     private String producator;
+
     private float rating;
+
     private boolean esteInServiciu;
 
-    public Avion() {
-
+    public Avion(String model, boolean areMotorReactie, String tipUtilizare, String producator, float rating, boolean esteInServiciu) {
+        this.model = model;
+        this.areMotorReactie = areMotorReactie;
+        this.tipUtilizare = tipUtilizare;
+        this.producator = producator;
+        this.rating = rating;
+        this.esteInServiciu = esteInServiciu;
     }
 
-    public Avion(String _model, boolean _areMotorReactie, String _tipUtilizare, String _producator, float _rating, boolean _esteInServiciu) {
-        this.model = _model;
-        this.areMotorReactie = _areMotorReactie;
-        this.tipUtilizare = _tipUtilizare;
-        this.producator = _producator;
-        this.rating = _rating;
-        this.esteInServiciu = _esteInServiciu;
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getModel() {
@@ -74,7 +92,21 @@ public class Avion implements Parcelable {
         this.esteInServiciu = esteInServiciu;
     }
 
+    @Override
+    public String toString() {
+        return "Avion{" +
+                "model='" + model + '\'' +
+                ", producator='" + producator + '\'' +
+                ", tipUtilizare='" + tipUtilizare + '\'' +
+                ", areMotorReactie=" + areMotorReactie +
+                ", esteInServiciu=" + esteInServiciu +
+                ", rating=" + rating +
+                '}';
+    }
+
+    @Ignore
     protected Avion(Parcel in) {
+        id = in.readInt();
         model = in.readString();
         areMotorReactie = in.readByte() != 0;
         tipUtilizare = in.readString();
@@ -102,21 +134,12 @@ public class Avion implements Parcelable {
 
     @Override
     public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(model);
         dest.writeByte((byte) (areMotorReactie ? 1 : 0));
         dest.writeString(tipUtilizare);
         dest.writeString(producator);
         dest.writeFloat(rating);
         dest.writeByte((byte) (esteInServiciu ? 1 : 0));
-    }
-
-    @Override
-    public String toString() {
-        return "Avion: " + model +
-                "\nProducător: " + producator +
-                "\nUtilizare: " + tipUtilizare +
-                "\nMotor cu reacție: " + (areMotorReactie ? "Da" : "Nu") +
-                "\nÎn serviciu: " + (esteInServiciu ? "Da" : "Nu") +
-                "\nRating: " + rating;
     }
 }

@@ -98,6 +98,13 @@ public class AdaugareActivitate extends AppCompatActivity {
 
             Avion avion = new Avion(model, areMotorReactie, utilizare, producator, rating, esteInServiciu);
 
+            if (!it.hasExtra("avion")) {
+                long idNou = AvionDatabase.getInstance(getApplicationContext())
+                        .avionDao()
+                        .insertAvion(avion);
+                avion.setId((int) idNou);
+            }
+
             Intent intent = new Intent();
             intent.putExtra("avion_key", avion);
             setResult(RESULT_OK, intent);
